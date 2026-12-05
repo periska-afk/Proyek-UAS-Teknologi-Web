@@ -8,15 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('mata_kuliah', function (Blueprint $table) {
-            $table->id('matakuliah_id');
-            $table->string('namamk');
-            $table->timestamps();
+        Schema::table('order_details', function (Blueprint $table) {
+            $table->decimal('quantity', 10, 2)->change();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('mata_kuliah');
+        Schema::table('order_details', function (Blueprint $table) {
+            $table->integer('quantity')->change();
+        });
     }
 };

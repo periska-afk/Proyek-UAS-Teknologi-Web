@@ -1,43 +1,44 @@
-import CategoryPage from "./pages/adminpages/CategoryPage";
-import StorePage from "./pages/frontpages/StorePage";
-import ProductsPage from "./pages/adminpages/ProductsPage";
-import { Routes, Route } from "react-router-dom";
-import AdminDashboard from "./pages/adminpages/AdminDashboard";
-import AdminLayout from "./pages/AdminLayout";
-import AboutPage from "./pages/adminpages/AboutPage";
-import ProductForm from "./pages/adminpages/ProductForm";
-import ProductEdit from "./pages/adminpages/ProductEdit";
 
-import ProductDetail from "./pages/frontpages/ProductDetail";
-import Cart from "./pages/frontpages/Cart.jsx";
-import Checkout from "./pages/frontpages/Checkout";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import AdminLayoutLaundry from "./pages/laundry/admin/AdminLayoutLaundry";
+import DashboardLaundry from "./pages/laundry/admin/DashboardLaundry";
+import LaundryList from "./pages/laundry/admin/LaundryList";
+import OrderList from "./pages/laundry/admin/OrderList";
+import OrderDetailList from "./pages/laundry/admin/OrderDetailList";
+import PaymentList from "./pages/laundry/admin/PaymentList";
+
+import CustomerLayout from "./pages/laundry/customer/CustomerLayout";
+import HomeCustomer from "./pages/laundry/customer/HomeCustomer";
+import LaundryServiceCustomer from "./pages/laundry/customer/LaundryServiceCustomer";
+import OrderCustomer from "./pages/laundry/customer/OrderCustomer";
+import OrderHistoryCustomer from "./pages/laundry/customer/OrderHistoryCustomer";
+import OrderStatusCustomer from "./pages/laundry/customer/OrderStatusCustomer";
+import PaymentCustomer from "./pages/laundry/customer/PaymentCustomer";
 
 export default function App() {
   return (
     <Routes>
-      {/* Halaman utama langsung menampilkan Dashboard Admin */}
-      <Route path="/" element={<AdminLayout />}>
-        <Route index element={<AdminDashboard />} />
-        <Route path="about" element={<AboutPage />} />
-        <Route path="products/create" element={<ProductForm />} />
-        <Route path="edit-product/:id" element={<ProductEdit />} />
+      <Route path="/" element={<Navigate to="/admin-laundry" replace />} />
+
+      {/* ADMIN */}
+      <Route path="/admin-laundry" element={<AdminLayoutLaundry />}>
+        <Route index element={<DashboardLaundry />} />
+        <Route path="laundries" element={<LaundryList />} />
+        <Route path="orders" element={<OrderList />} />
+        <Route path="order-details" element={<OrderDetailList />} />
+        <Route path="payments" element={<PaymentList />} />
       </Route>
 
-      {/* Halaman detail dan transaksi */}
-      <Route path="/product/:id" element={<ProductDetail />} />
-      <Route path="/cart" element={<Cart />} />
-      <Route path="/checkout" element={<Checkout />} />
-      <Route path="/store" element={<StorePage />} />
-
-      {/* Alamat dashboard admin lama tetap bisa digunakan */}
-      <Route path="/admin" element={<AdminLayout />}>
-      <Route path="categories" element={<CategoryPage />} />
-  <Route path="dashboard" element={<AdminDashboard />} />
-  <Route path="products" element={<ProductsPage />} />
-  <Route path="about" element={<AboutPage />} />
-  <Route path="products/create" element={<ProductForm />} />
-  <Route path="edit-product/:id" element={<ProductEdit />} />
-    </Route>
+      {/* CUSTOMER */}
+      <Route path="/customer" element={<CustomerLayout />}>
+        <Route index element={<HomeCustomer />} />
+        <Route path="services" element={<LaundryServiceCustomer />} />
+        <Route path="order" element={<OrderCustomer />} />
+        <Route path="status" element={<OrderStatusCustomer />} />
+        <Route path="payment" element={<PaymentCustomer />} />
+        <Route path="history" element={<OrderHistoryCustomer />} />
+      </Route>
     </Routes>
   );
 }
